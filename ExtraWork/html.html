@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Timeless — Register</title>
+    <style>
+        :root {
+            --bg: #0f1724;
+            --card: #0b1220;
+            --accent: #f59e0b;
+            --muted: #94a3b8;
+            --white: #fff
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans", sans-serif;
+            background: linear-gradient(180deg, #071025 0%, #0f1724 100%);
+            color: var(--white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px
+        }
+
+        .container {
+            max-width: 980px;
+            width: 100%;
+            text-align: center
+        }
+
+        h1 {
+            margin: 0 0 12px;
+            font-size: 28px
+        }
+
+        p {
+            color: var(--muted);
+            margin: 0 0 20px
+        }
+
+        .btn {
+            background: var(--accent);
+            color: #000;
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: 0;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(245, 158, 11, .14)
+        }
+
+        .btn.secondary {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--white)
+        }
+
+        /* Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 50
+        }
+
+        .modal {
+            background: linear-gradient(180deg, #071028, #08142b);
+            border-radius: 12px;
+            max-width: 420px;
+            width: 100%;
+            padding: 18px;
+            color: var(--white);
+            box-shadow: 0 10px 30px rgba(2, 6, 23, .7)
+        }
+
+        .modal h2 {
+            margin: 0 0 10px;
+            font-size: 18px
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 12px;
+            text-align: right
+        }
+
+        label {
+            font-size: 13px;
+            color: var(--muted)
+        }
+
+        input {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            background: transparent;
+            color: var(--white);
+            outline: none
+        }
+
+        .row {
+            display: flex;
+            gap: 8px
+        }
+
+        .error {
+            color: #ffb4b4;
+            font-size: 13px;
+            margin-top: 6px
+        }
+
+        .close-x {
+            position: absolute;
+            right: 18px;
+            top: 18px;
+            background: transparent;
+            border: 0;
+            color: var(--muted);
+            cursor: pointer;
+            font-size: 18px
+        }
+
+        @media (max-width:520px) {
+            h1 {
+                font-size: 22px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Timeless — حساب بنائیں</h1>
+        <p>Register karne ke liye button dabayein. Demo ke liye form client-side pe save hoga aur success pe admin panel
+            khulega.</p>
+
+        <button id="openReg" class="btn">Register</button>
+        <button id="goAdmin" class="btn secondary" style="margin-left:8px">Admin Panel</button>
+    </div>
+
+    <!-- Modal -->
+    <div id="modalBackdrop" class="modal-backdrop" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="regTitle" style="position:relative">
+            <button id="closeModal" class="close-x" title="Close">&times;</button>
+            <h2 id="regTitle">Register — Timeless</h2>
+
+            <form id="regForm" novalidate>
+                <div class="field">
+                    <label for="name">نام</label>
+                    <input id="name" name="name" type="text" autocomplete="name" required />
+                </div>
+
+                <div class="field">
+                    <label for="email">ایمیل</label>
+                    <input id="email" name="email" type="email" autocomplete="email" required />
+                </div>
+
+                <div class="field">
+                    <label for="password">پاسورڈ (کم از کم 6)</label>
+                    <input id="password" name="password" type="password" minlength="6" required />
+                </div>
+
+                <div style="display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:8px">
+                    <button type="button" id="cancelBtn" class="btn secondary">منسوخ</button>
+                    <button type="submit" class="btn">Register</button>
+                </div>
+
+                <div id="msg" class="error" role="status" aria-live="polite"></div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Simple client-side registration demo using localStorage.
+        // Production: replace with real backend and secure auth (HTTPS, hashing, JWT/session).
+
+        const openReg = document.getElementById('openReg');
+        const modalBackdrop = document.getElementById('modalBackdrop');
+        const closeModal = document.getElementById('closeModal');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const regForm = document.getElementById('regForm');
+        const msg = document.getElementById('msg');
+        const goAdmin = document.getElementById('goAdmin');
+
+        function showModal() {
+            modalBackdrop.style.display = 'flex';
+            modalBackdrop.setAttribute('aria-hidden', 'false');
+            msg.textContent = '';
+            document.getElementById('name').focus();
+        }
+        function hideModal() {
+            modalBackdrop.style.display = 'none';
+            modalBackdrop.setAttribute('aria-hidden', 'true');
+            regForm.reset();
+            msg.textContent = '';
+        }
+
+        openReg.addEventListener('click', showModal);
+        closeModal.addEventListener('click', hideModal);
+        cancelBtn.addEventListener('click', hideModal);
+        modalBackdrop.addEventListener('click', (e) => {
+            if (e.target === modalBackdrop) hideModal();
+        });
+
+        // Save registered user(s) to localStorage under key "timeless_users"
+        function getUsers() {
+            try {
+                return JSON.parse(localStorage.getItem('timeless_users') || '[]');
+            } catch (e) { return []; }
+        }
+        function saveUser(user) {
+            const users = getUsers();
+            users.push(user);
+            localStorage.setItem('timeless_users', JSON.stringify(users));
+        }
+
+        regForm.addEventListener('submit', (ev) => {
+            ev.preventDefault();
+            msg.textContent = '';
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim().toLowerCase();
+            const password = document.getElementById('password').value;
+
+            // basic validation
+            if (!name || !email || !password) {
+                msg.textContent = 'براہِ کرم تمام فیلڈز پر کریں۔';
+                return;
+            }
+            if (password.length < 6) {
+                msg.textContent = 'پاسورڈ کم از کم 6 حروف کا ہونا چاہیے۔';
+                return;
+            }
+
+            // check duplicate email
+            const users = getUsers();
+            if (users.some(u => u.email === email)) {
+                msg.textContent = 'یہ ای میل پہلے سے رجسٹرڈ ہے۔';
+                return;
+            }
+
+            // For demo only: DON'T store plain passwords in real apps.
+            const newUser = { id: Date.now(), name, email, password };
+            saveUser(newUser);
+
+            // Set a simple logged-in flag so admin page can detect user (demo)
+            localStorage.setItem('timeless_current_user', JSON.stringify({ id: newUser.id, name: newUser.name, email: newUser.email }));
+
+            // Success: redirect to admin panel
+            hideModal();
+            alert('Registration kamyab! Ab admin panel par jaa rahe hain.');
+            window.location.href = 'admin.html';
+        });
+
+        // Direct admin button (for testing) — go to admin page
+        goAdmin.addEventListener('click', () => window.location.href = 'admin.html');
+    </script>
+</body>
+
+</html>

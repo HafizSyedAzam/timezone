@@ -1,0 +1,198 @@
+:root {
+  --bg-dark: #111;
+  --bg-nav: #1a1a1a;
+  --bg-card: #222;
+
+  --primary: #FF5733;
+
+  --text-light: #f7f7f7;
+  --text-muted: #ccc;
+  --text-hover: #d6d6d6;
+
+  --shadow-dark: rgba(0, 0, 0, 0.7);
+
+  --hero-overlay-1: rgba(0, 0, 0, 0.8);
+  --hero-overlay-2: rgba(0, 0, 0, 0.2);
+  --hero-overlay-3: rgba(0, 0, 0, 0);
+}
+
+.body {
+  padding: 80px 30px;
+}
+
+.title-subtile-holder .about-main-h1 {
+  text-align: center;
+}
+
+.section-title {
+  color: var(--text-light);
+  font-weight: bolder;
+}
+
+.svg-border {
+  margin: 15px auto;
+  max-width: 300px;
+}
+
+/* Layout */
+.main-container1 {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+}
+
+.container1 {
+  flex: 1;
+  background: var(--bg-nav);
+  padding: 25px;
+  max-width: 400px;
+  border-radius: 2px;
+  box-shadow: 0 4px 12px var(--shadow-dark);
+}
+
+.container1 h2 {
+  color: var(--text-light);
+  font-family: cursive;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.email-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.email-section a {
+  color: var(--text-light);
+  font-size: 18px;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.questio-icon svg path {
+  fill: var(--text-light);
+}
+
+/*  */
+
+.contact-hero{
+  background-image: url(../imgs/back1.jpg);
+  background-size: cover;
+  background-position: center;
+}
+
+/* Form */
+
+.form-section p {
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.form-section form {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-section input,
+.form-section textarea {
+  background: var(--bg-card);
+  border: none;
+  border-radius: 2px;
+  padding: 10px;
+  color: var(--text-light);
+  margin-bottom: 10px;
+}
+
+.form-section input:focus,
+.form-section textarea:focus {
+  border: 0.1px solid var(--primary);
+  outline: none;
+}
+
+.form-section button {
+  background: var(--primary);
+  border: none;
+  padding: 12px;
+  border-radius: 2px;
+  color: var(--text-light);
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.form-section button:hover {
+  background: var(--bg-card);
+}
+
+/* FAQ Section */
+.faq-section {
+  flex: 1;
+  background: var(--bg-nav);
+  padding: 25px;
+  border-radius: 2px;
+  box-shadow: 0 4px 12px var(--shadow-dark);
+}
+
+.faq {
+  background: var(--bg-card);
+  margin-bottom: 15px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px var(--bg-dark);
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.faq .question {
+  padding: 15px 20px;
+  font-weight: 600;
+  color: var(--text-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.faq .answer {
+  display: none;
+  padding: 15px 20px;
+  background: #1a1a1a;
+  color: var(--text-muted);
+  border-top: 1px solid #333;
+  transition: transform 0.3s ease;
+}
+
+.faq.active .answer {
+  display: block;
+}
+
+.icon1 {
+  font-size: 14px;
+  transition: transform 0.3s ease;
+}
+
+.faq.active .icon1 {
+  transform: rotate(180deg);
+}
+
+/* location */
+
+.location-sec {
+  width: 100%;
+  padding: 40px 20px;
+  background-color: var(--bg-nav);
+}
+
+#location-main-h1 {
+  font-weight: bolder;
+  font-family: cursive;
+  text-align: center;
+}
+
+.row .row-inner .map {
+  width: 100%;
+  height: 400px;
+}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Testimonials with JS</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .reviews-section {
+      margin: 40px auto;
+      max-width: 800px;
+      text-align: center;
+    }
+    #about-main-h1-feedback {
+      margin-bottom: 20px;
+      font-size: 28px;
+      font-weight: bold;
+    }
+    .testimonial-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .user-img {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+    }
+    .user-stars {
+      color: gold;
+      margin-bottom: 5px;
+    }
+    .user-name {
+      font-weight: bold;
+      margin: 5px 0;
+    }
+    .user-feedback {
+      font-style: italic;
+      color: #555;
+    }
+    .customer-label {
+      font-size: 14px;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+
+<div class="reviews-section">
+  <h1 id="about-main-h1-feedback">Customers Feedback</h1>
+  <div id="carouselExampleFade" class="carousel slide carousel-fade">
+    <div class="carousel-inner" id="testimonial-container">
+      <!-- JS will inject testimonials here -->
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+</div>
+
+<script>
+  const testimonials = [
+    {
+      img: "./imgs/clint2.jpg",
+      name: "John Doe",
+      feedback: "Timeless redefined elegance for me. The craftsmanship and detailing in my watch are simply extraordinary.",
+      stars: "⭐⭐⭐⭐⭐",
+      label: "Customer"
+    },
+    {
+      img: "./imgs/clint1.webp",
+      name: "Jane Smith",
+      feedback: "I wear my Timeless watch to every occasion. It's not just a timepiece — it's a statement.",
+      stars: "⭐⭐⭐⭐⭐",
+      label: "Customer"
+    },
+    {
+      img: "./imgs/clint2.jpg",
+      name: "Robert Brown",
+      feedback: "The timeless design and premium build quality make it my favorite accessory. Highly recommended!",
+      stars: "⭐⭐⭐⭐⭐",
+      label: "Customer"
+    }
+  ];
+
+  const container = document.getElementById("testimonial-container");
+
+  for (let i = 0; i < testimonials.length; i++) {
+    const t = testimonials[i];
+    const div = document.createElement("div");
+    div.className = `carousel-item ${i === 0 ? "active" : ""}`;
+    div.innerHTML = `
+      <div class="testimonial-card">
+        <img src="${t.img}" alt="${t.name}" class="user-img">
+        <div class="testimonial-content">
+          <p class="user-stars">${t.stars}</p>
+          <p class="user-name">${t.name}</p>
+          <p class="user-feedback">"${t.feedback}"</p>
+          <p class="customer-label">${t.label}</p>
+        </div>
+      </div>
+    `;
+    container.appendChild(div);
+  }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
